@@ -1,18 +1,142 @@
+:root {
+    --bg: #ffffff;
+    --logo: #f1f3f4;
+    --fg: #5f6368;
+    --surface: rgba(255, 255, 255, 0.85);
+    --border: #dadce0;
+    --active: #202124;
+    --active-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #202124;
+        --logo: #292a2d;
+        --fg: #9aa0a6;
+        --surface: rgba(41, 42, 45, 0.85);
+        --border: #3c4043;
+        --active: #e8eaed;
+        --active-fg: #202124;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #202124;
+    --logo: #292a2d;
+    --fg: #9aa0a6;
+    --surface: rgba(41, 42, 45, 0.85);
+    --border: #3c4043;
+    --active: #e8eaed;
+    --active-fg: #202124;
+}
+
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-    height: 100%;
-    width: 100%;
+    background: var(--bg);
+    font: 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    transition: background 0.4s ease;
 }
 
 #chrome {
     position: fixed;
-    max-height: 80%;
-    max-width: 50%;
-    bottom: 0;
     right: 0;
-    transform: translate(10%, 10%);
+    bottom: 0;
+    width: min(50vw, 80vh);
+    aspect-ratio: 1;
+    transform: translate(12%, 12%);
+    background: var(--logo);
+    -webkit-mask: url(/chrome.svg) center / contain no-repeat;
+    mask: url(/chrome.svg) center / contain no-repeat;
+    transition: background 0.4s ease;
+}
+
+/* Settings: invisible until the top-right corner is hovered */
+
+#settings {
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+}
+
+#toggle {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+#settings:hover #toggle,
+#settings.open #toggle,
+#toggle:focus-visible {
+    opacity: 1;
+}
+
+#settings.open #toggle {
+    transform: rotate(60deg);
+}
+
+#panel {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    animation: appear 0.2s ease;
+}
+
+#panel[hidden] {
+    display: none;
+}
+
+#panel button {
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#panel button[aria-checked="true"] {
+    background: var(--active);
+    color: var(--active-fg);
+}
+
+button:focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 2px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateX(6px);
+    }
 }
