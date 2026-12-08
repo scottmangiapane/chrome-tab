@@ -21,10 +21,23 @@
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
             </svg>
         </button>
-        <div id="panel" role="radiogroup" aria-label="Theme" hidden>
-            <button role="radio" data-theme="light">Light</button>
-            <button role="radio" data-theme="dark">Dark</button>
-            <button role="radio" data-theme="system">System</button>
+        <div id="panel" hidden>
+            <div id="modes" role="radiogroup" aria-label="Theme">
+                <button role="radio" data-theme="system">System</button>
+                <button role="radio" data-theme="light">Light</button>
+                <button role="radio" data-theme="dark">Dark</button>
+            </div>
+            <div id="colors" role="radiogroup" aria-label="Color">
+                <button role="radio" data-color="" aria-label="Default"></button>
+                <button role="radio" data-color="#1a73e8" aria-label="Blue"></button>
+                <button role="radio" data-color="#00838f" aria-label="Aqua"></button>
+                <button role="radio" data-color="#1e8e3e" aria-label="Green"></button>
+                <button role="radio" data-color="#f9ab00" aria-label="Yellow"></button>
+                <button role="radio" data-color="#e8710a" aria-label="Orange"></button>
+                <button role="radio" data-color="#d01884" aria-label="Pink"></button>
+                <button role="radio" data-color="#9334e6" aria-label="Purple"></button>
+            </div>
+            <button id="sync" aria-pressed="false" title="Sync these settings across your Chrome devices">Sync</button>
         </div>
     </div>
 </body>
