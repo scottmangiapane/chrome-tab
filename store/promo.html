@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Screenshot promo.html#small at 440x280 and promo.html#marquee at 1400x560. -->
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body {
+    background: #e8f0fe;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: #1f1f1f;
+    position: relative;
+}
+.mark { position: absolute; border-radius: 50%; }
+.ring { background: #c6dafc; }
+.gap { background: #e8f0fe; }
+.dot { background: #1a73e8; }
+.text { position: absolute; }
+h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+p { color: #444746; margin-top: 0.6em; line-height: 1.35; }
+
+/* small 440x280 */
+.small .text { left: 32px; top: 50%; transform: translateY(-50%); }
+.small h1 { font-size: 38px; }
+.small p { font-size: 16px; }
+
+/* marquee 1400x560 */
+.marquee .text { left: 110px; top: 50%; transform: translateY(-50%); }
+.marquee h1 { font-size: 92px; }
+.marquee p { font-size: 32px; }
+
+.card {
+    position: absolute; right: 120px; top: 70px;
+    width: 300px; padding: 15px; border-radius: 26px;
+    background: rgba(255,255,255,0.85); border: 1px solid #c6dafc;
+    box-shadow: 0 18px 40px rgba(26,115,232,0.12);
+    display: flex; flex-direction: column; gap: 18px;
+    font-size: 19px; color: #5f6368;
+}
+.seg { display: flex; padding: 4px; border-radius: 999px; background: rgba(95,99,104,0.1); }
+.seg span { flex: 1; text-align: center; padding: 10px 0; border-radius: 999px; }
+.seg .on { background: #202124; color: #fff; }
+.sw { display: flex; justify-content: space-between; padding: 0 6px; }
+.sw i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.4); }
+.sw i.on { outline: 3px solid #5f6368; outline-offset: 3px; }
+.sync { display: flex; justify-content: space-between; align-items: center; padding: 15px 6px 0; border-top: 1px solid #c6dafc; }
+.switch { width: 44px; height: 26px; border-radius: 999px; background: #202124; position: relative; }
+.switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+</style></head>
+<body>
+<script>
+const kind = location.hash.slice(1) || 'small';
+document.body.className = kind;
+const W = innerWidth, H = innerHeight;
+// Circle motif cropped at the bottom-right, scaled to the tile.
+const r = kind === 'small' ? 170 : 400;
+const cx = W - r * 0.38, cy = H - r * 0.30;
+for (const [cls, rr] of [['ring', r], ['gap', r * 0.54], ['dot', r * 0.40]]) {
+    const d = document.createElement('div');
+    d.className = 'mark ' + cls;
+    Object.assign(d.style, { width: 2*rr + 'px', height: 2*rr + 'px', left: cx - rr + 'px', top: cy - rr + 'px' });
+    document.body.append(d);
+}
+const t = document.createElement('div');
+t.className = 'text';
+t.innerHTML = kind === 'small'
+    ? '<h1>Minimal<br>New Tab</h1><p>A quiet new tab page.</p>'
+    : '<h1>Minimal New Tab</h1><p>A quiet new tab page that matches<br>your theme, light or dark.</p>';
+document.body.append(t);
+if (kind === 'marquee') {
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = `<div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div>
+      <div class="sw">${['','#1a73e8','#00838f','#1e8e3e','#f9ab00','#e8710a','#d01884','#9334e6'].map((col, i) =>
+        `<i class="${i === 1 ? 'on' : ''}" style="background:${col || 'linear-gradient(135deg,transparent 44%,#5f6368 44% 56%,transparent 56%)'}"></i>`).join('')}</div>
+      <div class="sync"><span>Sync across devices</span><span class="switch"></span></div>`;
+    document.body.append(c);
+}
+</script>
+</body></html>
