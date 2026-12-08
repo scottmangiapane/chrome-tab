@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         apply();
         modes.forEach(o => o.setAttribute('aria-checked', o.dataset.theme === settings.theme()));
         swatches.forEach(o => o.setAttribute('aria-checked', o.dataset.color === settings.color()));
-        syncButton.setAttribute('aria-pressed', settings.sync());
+        syncButton.setAttribute('aria-checked', settings.sync());
     };
 
     const adopt = values => {
