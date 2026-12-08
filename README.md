@@ -7,7 +7,13 @@ A quiet, minimal new tab page for Chrome.
 
 ## Settings
 
-Hover over the top-right corner to reveal a hidden settings button. From there you can switch between **Light**, **Dark** and **System** themes. Your choice is saved.
+Hover over the top-right corner to reveal a hidden settings button. From there you can:
+
+- Switch between **System**, **Light** and **Dark** themes.
+- Tint the page with a color, to match your Chrome color theme.
+- Turn on **Sync across devices** to share these settings with your other Chrome devices.
+
+Your choices are saved.
 
 ## Install
 
